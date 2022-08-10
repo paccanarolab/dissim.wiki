@@ -27,4 +27,28 @@ python MIM2Pubmed/OMIM_query.py data/omim_list.txt data/omim2pubmed MIM2Pubmed/a
 
 This will take a while, as the script will query OMIM 20 items at a time to avoid overloading their API.
 
-# 3. 
+# 3. Retrieving all PubMed entries with their MeSH terms
+
+This is a three step process, first, we need to process the file created by the previous step: `omim2pubmed`, and extract all the PubMed IDs that we want to retrieve, for this, we run:
+
+```bash
+python MIM2Pubmed/extract_unique_pubmed.py --in data/omim2pubmed --o data/unique_pubmed
+```
+
+Now, we need a mapping between MeSH names and identifiers, we build it by running:
+
+```bash
+python PubMed2MeSH/mesh_formatter.py --in data/d2022.bin --o data/mesh_map
+```
+
+And then, we use the `unique_pubmed` and `mesh_map` file to query PubMed itself and extract the MeSH terms. We run:
+
+```bash
+python PubMed2MeSH/PubMed_query.py data/unique_pubmed Yes data/mesh_map data/pubmed2mesh PubMed2MeSH/entrez_config
+```
+
+> The `Yes` and `entrez_config` arguments determine whether we get only the major topics, and configs our connection to the PubMed API (see Supplementary Material)
+
+# 4. Calculating similarities
+
+
