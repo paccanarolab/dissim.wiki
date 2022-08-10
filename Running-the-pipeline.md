@@ -47,7 +47,7 @@ And then, we use the `unique_pubmed` and `mesh_map` file to query PubMed itself 
 python PubMed2MeSH/PubMed_query.py data/unique_pubmed Yes data/mesh_map data/pubmed2mesh PubMed2MeSH/entrez_config
 ```
 
-> The `Yes` and `entrez_config` arguments determine whether we get only the major topics, and configs our connection to the PubMed API (see Supplementary Material)
+> The `No` and `entrez_config` arguments determine whether we get only the major topics, and configs our connection to the PubMed API (see Supplementary Material)
 
 # 4. Calculating similarities
 
