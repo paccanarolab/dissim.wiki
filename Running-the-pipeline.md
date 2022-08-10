@@ -47,7 +47,7 @@ And then, we use the `unique_pubmed` and `mesh_map` file to query PubMed itself 
 python PubMed2MeSH/PubMed_query.py data/unique_pubmed Yes data/mesh_map data/pubmed2mesh PubMed2MeSH/entrez_config
 ```
 
-> The `No` and `entrez_config` arguments determine whether we get only the major topics, and configs our connection to the PubMed API (see Supplementary Material)
+> The `No` and `entrez_config` arguments determine whether we get only the major topics, and configs our connection to the PubMed API (see Supplementary Material). You should [register with NCBI](https://www.ncbi.nlm.nih.gov/books/NBK25497/#chapter2.Usage_Guidelines_and_Requiremen) and configure yout email in the `entrez_config` file.
 
 # 4. Mapping OMIM entries to MeSH
 
