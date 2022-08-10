@@ -49,6 +49,33 @@ python PubMed2MeSH/PubMed_query.py data/unique_pubmed Yes data/mesh_map data/pub
 
 > The `No` and `entrez_config` arguments determine whether we get only the major topics, and configs our connection to the PubMed API (see Supplementary Material)
 
-# 4. Calculating similarities
+# 4. Mapping OMIM entries to MeSH
 
+As the last pre-processing step, we need to use the mapping files we calculated to get a mapping file from OMIM to MeSH identifiers, we run:
 
+```bash
+python MIM2MeSH/MIM2MESH.py data/omim2pubmed data/pubmed2mesh data/omim2mesh
+```
+
+# 5. Calculating similarities
+
+The script that calculates similarities requires us to create two directories, so we can go ahead and run:
+
+```bash
+mkdir Cache
+mkdir localStore
+```
+
+and finally run the calculation script (this might take a while):
+
+```bash
+python ComputeSimilarities/compute_combined_similarity.py data/d2022.bin data/omim2mesh Resnik yes all .similarity
+```
+
+* The `yes` here refers to whether we want to calculate the ISM (Improved Similarity Metric)
+* `all` means that we want to consider the entire MeSH ontology for the calculation, other options are `two` (A and C ontologies) or `five` (A, C, D, E, and G ontologies)
+* `.similarity` is an optional extension that will be added to the output file
+
+> Instead of `Resnik` you might want to try another metric, you may choose any of `Resnik`, `Lin`, `Jiang`, `SimUI`, and `SimGIC`
+
+The resulting files will be written in the `localStore` directory we created above.
